@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
-mkdir -p /etc/config/cf-probe /app/www
-cat > /etc/config/cf-probe/config.conf <<CONF
+mkdir -p /tmp/cf-probe-config/cf-probe
+cat > /tmp/cf-probe-config/cf-probe/config.conf <<CONF
 SERVER_ID="${SERVER_ID:?missing SERVER_ID}"
 SECRET="${SECRET:?missing SECRET}"
 WORKER_URL="${WORKER_URL:-https://tanzhen.project.gv.uy/update}"
@@ -14,5 +14,4 @@ AUTO_UPDATE="0"
 CONFIG_MD5="none"
 CONF
 ( while true; do /app/cf-probe run; sleep 10; done ) &
-printf 'ok\n' > /app/www/index.html
 exec python3 -m http.server "${PORT:-3000}" --bind 0.0.0.0 --directory /app/www
